@@ -1,4 +1,4 @@
-package com.ledger.event_ledger;
+package com.ledger;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

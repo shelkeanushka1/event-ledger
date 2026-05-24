@@ -21,12 +21,7 @@ public interface EventRepository extends JpaRepository<TransactionEvent, String>
     /**
      * Compute net balance: sum of CREDITs minus sum of DEBITs for an account.
      */
-    @Query("""
-        SELECT
-            COALESCE(SUM(CASE WHEN e.type = 'CREDIT' THEN e.amount ELSE -e.amount END), 0)
-        FROM TransactionEvent e
-        WHERE e.accountId = :accountId
-    """)
+    @Query("SELECT COALESCE(SUM(CASE WHEN e.type = com.ledger.model.TransactionEvent$EventType.CREDIT THEN e.amount ELSE -e.amount END), 0) FROM TransactionEvent e WHERE e.accountId = :accountId")
     BigDecimal computeBalance(@Param("accountId") String accountId);
 
     /**
