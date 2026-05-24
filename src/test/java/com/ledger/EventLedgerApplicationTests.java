@@ -1,4 +1,4 @@
-package com.ledger.event_ledger;
+package com.ledger;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
